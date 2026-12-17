@@ -15,6 +15,8 @@ const {
   currentPath = Astro.url.pathname,
 } = Astro.props;
 
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const isConfirmation = Astro.url.pathname.endsWith('/success/');
 const siteTitle = title.includes('ebin') ? title : `${title} | ebin — Bengaluru E-Waste Recycling`;
 ---
 
@@ -28,6 +30,19 @@ const siteTitle = title.includes('ebin') ? title : `${title} | ebin — Bengalur
     
     <title>{siteTitle}</title>
     <meta name="description" content={description} />
+
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    {isConfirmation && <meta name="robots" content="noindex" />}
+    {Astro.url.pathname === '/' && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "ebin",
+        alternateName: "ebin Bengaluru",
+        url: canonical
+      })} />
+    )}
 
     <!-- Open Graph / Meta -->
     <meta property="og:type" content="website" />
