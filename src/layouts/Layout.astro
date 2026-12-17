@@ -28,6 +28,9 @@ const siteTitle = title.includes('ebin') ? title : `${title} | ebin — Bengalur
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     
+    {Astro.url.pathname === '/' && import.meta.env.VERCEL_ENV === 'production' && (
+      <meta name="google-site-verification" content="lbrT59OeVOoUzlj--Dx0OQw7hm2DVXafz0flElZeVNk" />
+    )}
     <title>{siteTitle}</title>
     <meta name="description" content={description} />
 
