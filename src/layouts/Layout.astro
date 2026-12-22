@@ -17,7 +17,10 @@ const {
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const isConfirmation = Astro.url.pathname.endsWith('/success/');
-const siteTitle = title.includes('ebin') ? title : `${title} | ebin — Bengaluru E-Waste Recycling`;
+const siteName = 'eBin';
+const siteTitle = /\bebin\b/i.test(title)
+  ? title.replace(/\bebin\b/gi, siteName)
+  : `${title} | ${siteName} — Bengaluru E-Waste Recycling`;
 ---
 
 <!doctype html>
@@ -41,8 +44,8 @@ const siteTitle = title.includes('ebin') ? title : `${title} | ebin — Bengalur
       <script type="application/ld+json" is:inline set:html={JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebSite",
-        name: "ebin",
-        alternateName: "ebin Bengaluru",
+        name: siteName,
+        alternateName: "eBin Bengaluru",
         url: canonical
       })} />
     )}
@@ -51,7 +54,7 @@ const siteTitle = title.includes('ebin') ? title : `${title} | ebin — Bengalur
     <meta property="og:type" content="website" />
     <meta property="og:title" content={siteTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="ebin" />
+    <meta property="og:site_name" content={siteName} />
     <meta name="theme-color" content="#16a34a" />
 
     <!-- Google Analytics Integration -->
