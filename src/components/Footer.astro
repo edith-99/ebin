@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+const isAbout = Astro.url.pathname === '/about/';
 const currentYear = new Date().getFullYear();
 ---
 
@@ -11,7 +12,7 @@ const currentYear = new Date().getFullYear();
       <div class="lg:col-span-2 space-y-4">
         <Logo isDark={true} />
         <p class="text-charcoal-300 text-sm leading-relaxed max-w-sm mt-3">
-          ebin is Bengaluru’s dedicated e-waste recycling platform. We bring convenient doorstep pickups and certified safe recycling to households, RWAs, and offices across the city.
+          {isAbout ? 'eBin helps Bengaluru households, apartment associations and offices find drop-off points and request doorstep e-waste pickups.' : 'ebin is Bengaluru’s dedicated e-waste recycling platform. We bring convenient doorstep pickups and certified safe recycling to households, RWAs, and offices across the city.'}
         </p>
         <div class="pt-2">
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-charcoal-800 border border-charcoal-700 text-xs text-eco-400 font-medium">
@@ -67,19 +68,19 @@ const currentYear = new Date().getFullYear();
             <svg class="w-4 h-4 text-eco-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
             </svg>
-            <span>100% Zero-Landfill Pledge</span>
+            <span>{isAbout ? 'Reduce landfill waste' : '100% Zero-Landfill Pledge'}</span>
           </li>
           <li class="flex items-start gap-2">
             <svg class="w-4 h-4 text-eco-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
             </svg>
-            <span>KSPCB/CPCB Compliant Facilities</span>
+            <span>{isAbout ? 'Encourage responsible recycling' : 'KSPCB/CPCB Compliant Facilities'}</span>
           </li>
           <li class="flex items-start gap-2">
             <svg class="w-4 h-4 text-eco-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
             </svg>
-            <span>Secure Data Destruction Guidance</span>
+            <span>{isAbout ? 'Help you prepare devices for pickup' : 'Secure Data Destruction Guidance'}</span>
           </li>
         </ul>
       </div>

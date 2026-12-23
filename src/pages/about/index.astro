@@ -1,150 +1,185 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+
+// Unsplash photos by Fotografia Lui Vlad (UTDzj2WYzm8) and Tasha Kostyuk (bHR2emO4iL0).
+const steps = [
+  ['Request a pickup', 'Tell us which devices you have and where to collect them.', 'M8 4H5v17h14V4h-3M8 2h8v5H8zM8 12h8m-8 4h5'],
+  ['Confirm a time', 'Agree on a pickup window by phone or message.', 'M21 11a9 9 0 0 1-12 8.5L3 21l1.5-6A9 9 0 1 1 21 11ZM8 11l3 3 5-6'],
+  ['Hand over devices', 'Have your items ready at the door for inspection and collection.', 'M2 17V5h12v12H7m7-9h4l4 5v4h-2M7 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0m13 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0'],
+  ['Recover materials', 'Recyclers separate parts so metals such as copper can be used again.', 'M3 12a9 9 0 0 1 16-6l2 3m0-6v6h-6m6 3a9 9 0 0 1-16 6l-2-3m0 6v-6h6'],
+];
+const benefits = [
+  ['Keep useful metals in circulation', 'Copper from cables and aluminium from casings can become raw materials for new products.', 'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5'],
+  ['Reduce harmful exposure', 'Specialist handling helps keep substances like lead and mercury away from workers, soil and water.', 'M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6'],
+  ['Make recycling easier to reach', 'Choose a doorstep pickup or find a drop-off point near your home or office in Bengaluru.', 'M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0'],
+];
 ---
-
-<Layout
-  title="About Us"
-  description="Learn about ebin's mission to keep electronic waste out of Bengaluru's lakes and landfills through certified, doorstep recycling."
->
-  
-  <!-- Hero Section -->
-  <section class="py-20 bg-charcoal-900 text-white relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto space-y-4">
-      <span class="text-xs font-bold uppercase tracking-widest text-eco-400 bg-charcoal-800 px-3.5 py-1.5 rounded-full border border-charcoal-700">
-        Our Mission
-      </span>
-      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white">
-        Closing the loop on electronics in India’s Tech Capital.
-      </h1>
-      <p class="text-base sm:text-lg text-charcoal-300 leading-relaxed">
-        ebin was founded with a singular purpose: to make responsible electronic recycling effortless, transparent, and ubiquitous across Bengaluru.
-      </p>
+<Layout title="About eBin" description="Learn how eBin helps Bengaluru residents and offices request doorstep e-waste pickups, find drop-off points and recycle old electronics.">
+  <section class="hero">
+    <img src="/boards.webp" alt="" fetchpriority="high" width="1360" height="907" />
+    <div class="wrap">
+      <p class="label">About eBin &nbsp; / &nbsp; Bengaluru</p>
+      <h1>Give old electronics<br/><span>a second life.</span></h1>
+      <p class="intro">From a drawer of broken phones to an office full of old laptops, eBin helps you arrange a pickup or find a nearby drop-off point in Bengaluru.</p>
+      <div class="actions"><a class="button" href="/pickup/">Schedule a pickup <span aria-hidden="true">→</span></a><a href="/locations/">Find drop-off points</a></div>
     </div>
   </section>
-
-  <!-- The Bengaluru Crisis Section -->
-  <section class="py-24 bg-white">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <div class="lg:col-span-7 space-y-6">
-          <span class="text-xs font-bold uppercase tracking-widest text-eco-600 bg-eco-50 px-3 py-1 rounded-full">
-            The Reality
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-black text-charcoal-900 tracking-tight leading-tight">
-            Bengaluru generates over 50,000 tons of e-waste each year.
-          </h2>
-          <p class="text-charcoal-700 text-base leading-relaxed">
-            As the Silicon Valley of India, Bengaluru leads the nation in technological innovation. But with every smartphone upgrade, laptop replacement, and retired office server, mountains of hazardous e-waste are generated.
-          </p>
-          <p class="text-charcoal-600 text-sm leading-relaxed">
-            Over 85% of this waste historically flows into unorganized scrap markets, where primitive open-air burning and acid leaching poison local water tables, release toxic lead and mercury vapors, and endanger the health of vulnerable informal workers.
-          </p>
-          <p class="text-charcoal-700 text-base font-semibold">
-            ebin changes that paradigm entirely. We bridge households, apartment complexes, and offices directly with licensed, scientific dismantling and recovery facilities.
-          </p>
-        </div>
-
-        <div class="lg:col-span-5 bg-charcoal-900 text-white rounded-3xl p-8 shadow-xl space-y-6">
-          <h3 class="text-xl font-black text-white border-b border-charcoal-800 pb-4">
-            Our 3 Core Pillars
-          </h3>
-
-          <div class="space-y-4">
-            <div class="flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-eco-500 text-charcoal-900 font-black text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
-              <div>
-                <h4 class="font-bold text-sm text-white">Frictionless Convenience</h4>
-                <p class="text-xs text-charcoal-300 mt-0.5">No dragging heavy monitors to obscure industrial yards. We come right to your door.</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-eco-500 text-charcoal-900 font-black text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
-              <div>
-                <h4 class="font-bold text-sm text-white">100% Zero-Landfill Assurance</h4>
-                <p class="text-xs text-charcoal-300 mt-0.5">Zero hazardous residue reaches BBMP landfills or water bodies. Ever.</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-3">
-              <span class="w-6 h-6 rounded-full bg-eco-500 text-charcoal-900 font-black text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
-              <div>
-                <h4 class="font-bold text-sm text-white">Full Regulatory Rigor</h4>
-                <p class="text-xs text-charcoal-300 mt-0.5">Operating strictly under CPCB E-Waste Management Rules with KSPCB authorized recyclers.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
+  <section class="wrap stats">
+    <div>
+      <p class="label">Global e-waste · 2022</p>
+      <h2>Where does it all go?</h2>
+      <p>Worldwide, people discarded <strong><span data-count>62</span> million tonnes</strong> of electronics in 2022. Only <strong><span data-count>13.8</span> million tonnes</strong> were documented as formally collected and recycled.</p>
+      <small>Source: ITU and UNITAR, <cite>The Global E-waste Monitor 2024</cite>, chapter 3.</small>
+    </div>
+    <figure>
+      <div class="stat-chart">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" stroke="#dcefe4"/>
+          <circle class="arc" cx="50" cy="50" r="44" stroke="#15803d" pathLength="100" stroke-dasharray="22.3 100"/>
+        </svg>
+        <b><span data-count>22.3</span>%</b>
       </div>
+      <figcaption><strong>Formally collected and recycled</strong><br/>Less than a quarter of all e-waste by weight.</figcaption>
+    </figure>
+  </section>
+  <section class="process">
+    <div class="wrap">
+      <p class="label">How eBin works</p>
+      <h2>From your doorstep to recycling</h2>
+      <ol class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map(([title, body, path],i) => (
+          <li>
+            <span class="float-right text-sm font-bold text-eco-700">0{i+1}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path}/></svg>
+            <h3>{title}</h3><p>{body}</p>
+          </li>
+        ))}
+      </ol>
+      <a href="/how-it-works/">See the pickup process and data checklist →</a>
     </div>
   </section>
-
-  <!-- Environmental Impact Highlights -->
-  <section class="py-20 bg-charcoal-50 border-t border-charcoal-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <h2 class="text-3xl font-black text-charcoal-900 tracking-tight">
-          Why Recycling Matters in Numbers
-        </h2>
-        <p class="text-charcoal-600 text-sm mt-2">
-          When you hand over your devices to ebin, you save virgin earth from destructive mining.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white rounded-2xl p-8 border border-charcoal-200 shadow-sm text-center space-y-3">
-          <div class="w-14 h-14 rounded-2xl bg-eco-50 text-eco-700 flex items-center justify-center text-2xl mx-auto">
-            🥇
-          </div>
-          <h3 class="text-lg font-black text-charcoal-900">Gold & Rare Earths</h3>
-          <p class="text-xs text-charcoal-600 leading-relaxed">
-            One metric ton of recycled smartphone circuit boards contains up to <strong>300 grams of gold</strong> — nearly 50 times richer than mined ore.
-          </p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-8 border border-charcoal-200 shadow-sm text-center space-y-3">
-          <div class="w-14 h-14 rounded-2xl bg-eco-50 text-eco-700 flex items-center justify-center text-2xl mx-auto">
-            🛡️
-          </div>
-          <h3 class="text-lg font-black text-charcoal-900">Toxic Heavy Metal Sequestration</h3>
-          <p class="text-xs text-charcoal-600 leading-relaxed">
-            Safe dismantling seals away mercury from backlights, cadmium from older chips, and lead solder from contaminating Karnataka's aquifers.
-          </p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-8 border border-charcoal-200 shadow-sm text-center space-y-3">
-          <div class="w-14 h-14 rounded-2xl bg-eco-50 text-eco-700 flex items-center justify-center text-2xl mx-auto">
-            🔄
-          </div>
-          <h3 class="text-lg font-black text-charcoal-900">True Circular Production</h3>
-          <p class="text-xs text-charcoal-600 leading-relaxed">
-            Copper, high-grade plastics, and aluminum recovered in our partner centers return directly into clean manufacturing cycles.
-          </p>
-        </div>
-      </div>
-
+  <section class="wrap benefits">
+    <img src="/phones.webp" width="720" height="582" loading="lazy" alt="Rows of old mobile phones with worn keypads and cracked screens" />
+    <div>
+      <p class="label">Why recycle?</p>
+      <h2>There’s value inside an old phone.</h2>
+      <ul>
+        {benefits.map(([title, body, path]) => (
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path}/></svg>
+            <div><h3>{title}</h3><p>{body}</p></div>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
-
-  <!-- CTA Banner -->
-  <section class="py-20 bg-eco-600 text-white text-center">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-      <h2 class="text-3xl sm:text-5xl font-black tracking-tight">Be part of Bengaluru’s clean tech future.</h2>
-      <p class="text-base sm:text-lg text-eco-100 max-w-xl mx-auto">
-        Whether you have a single broken phone or an entire office server room to clear, we’re here to help.
-      </p>
-      <div class="pt-2">
-        <a
-          href="/pickup/"
-          class="inline-flex items-center justify-center px-9 py-4 rounded-full text-base font-black text-charcoal-900 bg-white hover:bg-charcoal-100 transition-colors shadow-xl"
-        >
-          Book Doorstep Pickup
-        </a>
+  <section class="finish">
+    <div class="wrap">
+      <div>
+        <h2>Ready to recycle?</h2>
+        <p>Request a doorstep pickup for your home or office in Bengaluru.</p>
+        <a class="button" href="/pickup/">Schedule a pickup <span aria-hidden="true">→</span></a>
       </div>
+      <svg viewBox="0 0 240 152" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="120" cy="76" r="75" fill="#ffffff10" stroke="none"/>
+        <path d="M18 121h204M37 120V42h111v78m0-57h34l23 30v27h-57m17-55v27h38M54 42V19h46v23m9 0V8h27v34"/>
+        <g fill="#0b4937"><circle cx="68" cy="121" r="15"/><circle cx="178" cy="121" r="15"/></g>
+        <path stroke="#86efac" d="M70 81a22 22 0 0 1 41-11l3 5m0-15v15H99m15 7a22 22 0 0 1-41 11l-3-5m0 15V88h15"/>
+      </svg>
     </div>
   </section>
-
 </Layout>
+
+<style>
+  .wrap { width:min(1180px,90%); margin:auto; padding-block:clamp(3rem,6vw,5.5rem) }
+  .hero { position:relative; isolation:isolate; color:white; background:#081925 }
+  .hero img,.hero::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2 }
+  .hero::after { content:""; background:linear-gradient(90deg,#08141dfc,#08141de8 35%,#08141d22 95%); z-index:-1 }
+  .label { color:#15723d; font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; margin-bottom:1rem }
+  .hero .label,h1 span { color:#86efac }
+  h1,h2,h3 { font-weight:800; letter-spacing:-.045em; line-height:1.09 }
+  h1 { font-size:clamp(2.35rem,5.6vw,5rem) }
+  h2 { font-size:clamp(2rem,3.5vw,3rem); margin-bottom:1.25rem }
+  h3 { font-size:1.16rem; letter-spacing:-.025em; line-height:1.3; margin-bottom:.45rem }
+  p,figcaption { line-height:1.65; color:#475569 }
+  strong { color:#12161f }
+  .intro,.finish p { color:#ecf5f3; font-size:1.12rem; max-width:34rem; margin-top:1.4rem }
+  .actions,.finish .wrap,figure { display:flex; align-items:center; gap:1.6rem }
+  .actions { flex-wrap:wrap; margin-top:2rem }
+  a { font-weight:700; text-underline-offset:5px }
+  a:hover { text-decoration:underline }
+  a:focus-visible { outline:3px solid currentColor; outline-offset:5px }
+  .button { display:inline-flex; align-items:center; gap:1rem; background:#86efac; color:#062e20; border-radius:12px; padding:.95rem 1.4rem }
+  .button span { font-size:1.5rem; line-height:1 }
+  .button:hover { background:#bbf7d0; text-decoration:none }
+  .button:focus-visible { outline-color:white }
+  .stats,.benefits { display:grid; grid-template-columns:1fr 1fr; gap:7%; align-items:center }
+  .stats p:not(.label) { font-size:1.1rem }
+  small { display:block; margin-top:1rem; color:#526175 }
+  .stat-chart { flex:none; width:clamp(140px,14vw,190px); position:relative; display:grid; place-items:center }
+  .stat-chart svg { transform:rotate(-90deg); stroke-width:9; fill:none; width:100% }
+  .stat-chart b { position:absolute; font-size:clamp(1.7rem,2.8vw,2.4rem); letter-spacing:-.05em; font-variant-numeric:tabular-nums }
+  figcaption strong { display:inline-block; line-height:1.25; margin-bottom:.5rem; font-size:1.2rem }
+  .process { background:#effaf3 }
+  ol { margin:2rem 0 1.6rem }
+  ol li { border-radius:1.25rem; background:white; padding:1.6rem; box-shadow:0 3px 15px #13312208 }
+  li svg { width:30px; height:30px; stroke:#15803d; stroke-width:1.7; fill:none; stroke-linecap:round; stroke-linejoin:round; margin-bottom:1.5rem; flex:none }
+  .process a { color:#146738 }
+  .benefits img { width:100%; height:100%; object-fit:cover; border-radius:1.5rem }
+  ul li { display:flex; gap:1rem; padding-top:1.35rem }
+  .finish { background:linear-gradient(115deg,#063b32,#106045); color:white }
+  .finish .wrap { justify-content:space-between; padding-block:3rem }
+  .finish svg { width:25%; max-width:255px; margin-right:6% }
+  .finish p { margin:0 0 1.6rem }
+  @media(max-width:850px) {
+    .stats,.benefits { grid-template-columns:1fr; gap:2rem }
+    .benefits img { height:250px }
+    .hero::after { background:linear-gradient(90deg,#08141dfc,#08141db5) }
+    .finish svg { margin:0 }
+  }
+  @media(max-width:600px) {
+    .wrap { width:88% }
+    .hero::after { background:linear-gradient(0deg,#08141d 4%,#08141de8 68%,#08141d55) }
+    .hero .wrap { padding-top:8rem }
+    h1 { font-size:9vw }
+    .intro,.finish p { font-size:1rem }
+    .actions { gap:1.2rem; flex-direction:column; align-items:start }
+    figure { gap:1rem }
+    .stat-chart { width:32vw }
+    figcaption { font-size:.9rem }
+    figcaption strong { font-size:1rem }
+    .finish .wrap { flex-direction:column-reverse; text-align:center }
+    .finish svg { width:42% }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .hero .wrap { animation:enter .6s ease-out }
+    ol li,.button { transition:transform .2s,box-shadow .2s }
+    ol li:hover,.button:hover { transform:translateY(-4px); box-shadow:0 10px 25px #063b3214 }
+    @keyframes enter { from { opacity:0; transform:translateY(14px) } }
+  }
+</style>
+
+<script>
+  const stats = document.querySelector('.stats');
+  if (stats && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const counters = Array.from(entry.target.querySelectorAll('[data-count]'), node => ({
+        node, value: Number(node.textContent), decimals: node.textContent?.includes('.') ? 1 : 0
+      }));
+      const arc = entry.target.querySelector('.arc');
+      const start = performance.now();
+      function draw(time: number) {
+        const progress = 1 - Math.pow(1 - Math.min(1, Math.max(0,time - start) / 950), 3);
+        for (const { node, value, decimals } of counters) {
+          node.textContent = (value * progress).toFixed(decimals);
+        }
+        arc?.setAttribute('stroke-dasharray', (22.3 * progress) + ' 100');
+        if (progress < 1) requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    }, { threshold: 0.3 });
+    observer.observe(stats);
+  }
+</script>
